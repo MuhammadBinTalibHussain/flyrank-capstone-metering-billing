@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# environment secrets - NEVER commit this file
+.env
+
+# local database files
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# logs
+npm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
+
+# test coverage output
+coverage/
+stripe.exe

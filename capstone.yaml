@@ -1,0 +1,41 @@
+# capstone.yaml
+# Machine-readable manifest so an evaluator (human or automated) can
+# boot, seed, and probe this project without reading any code first.
+
+name: Usage Metering & Billing Engine
+track: Backend Track
+stack: Node.js + Express + SQLite + Stripe (test mode)
+
+# One command that installs deps and starts the server.
+run: npm install && npm start
+
+# One command that loads demo data (3 tenants: free, near-quota, pro).
+seed: npm run seed
+
+# One command that runs the full automated test suite.
+test: npm test
+
+# Where the server listens once `run` has completed.
+base_url: http://localhost:3000
+
+# Endpoints an evaluator will probe, matching Definition of Done in README.
+endpoints:
+  - method: GET
+    path: /health
+    description: Liveness check
+  - method: POST
+    path: /generate
+    description: The billable action - records usage, checks quota, calculates cost
+    required_headers: [X-Tenant-Id, Idempotency-Key]
+  - method: GET
+    path: /usage
+    description: Rollup of this month's usage, limits, and cost per tenant
+    required_headers: [X-Tenant-Id]
+  - method: POST
+    path: /checkout
+    description: Creates a Stripe test-mode Checkout Session for the Pro plan
+    required_headers: [X-Tenant-Id]
+  - method: POST
+    path: /webhooks/stripe
+    description: Verified, deduplicated Stripe webhook receiver
+    required_headers: [stripe-signature]
